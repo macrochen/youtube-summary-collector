@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="header">
+    <h3>待办收集器 <span id="count-badge">0</span></h3>
+    <button id="summarize-current-btn" style="display: none;">总结当前视频</button>
+  </div>
+  
+  <ul id="video-list">
+    <!-- List items will be injected here -->
+  </ul>
+
+  <div class="footer">
+    <button id="export-btn">复制 JSON 并清空</button>
+    <div class="batch-actions">
+      <label for="interval-input">间隔(秒):</label>
+      <input type="number" id="interval-input" value="15" min="5" max="60" />
+      <button id="batch-summarize-btn">批量发送至 Gemini</button>
+    </div>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

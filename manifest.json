@@ -1,0 +1,29 @@
+{
+  "manifest_version": 3,
+  "name": "Video Summary Collector",
+  "version": "1.0",
+  "description": "Collect YouTube and Bilibili video links for batch summarization.",
+  "permissions": [
+    "storage",
+    "clipboardWrite",
+    "notifications",
+    "tabs"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Summary Collector"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.youtube.com/*",
+        "*://*.bilibili.com/*"
+      ],
+      "css": ["content.css"],
+      "js": ["content.js"]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+/* 第一性原理重构：现在只有一个悬浮按钮存在于全局，因此只需要最干净的样式 */
+.summary-collector-btn {
+  /* 关键：不再依赖父级元素的相对定位，直接基于整个浏览器窗口进行绝对坐标定位 */
+  position: fixed;
+  display: none; /* 默认隐藏，靠 JS 动态接管显示 */
+  
+  background-color: rgba(0, 0, 0, 0.85);
+  color: white;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 4px;
+  padding: 5px 10px;
+  font-size: 13px;
+  cursor: pointer;
+  
+  /* 层级必须设为最大，无视 YouTube 任何悬浮窗或遮罩层 */
+  z-index: 2147483647; 
+  
+  transition: background-color 0.2s, transform 0.2s;
+  font-weight: bold;
+  pointer-events: auto;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.5);
+}
+
+.summary-collector-btn:hover {
+  background-color: #f00; /* YouTube red */
+  transform: scale(1.05);
+}

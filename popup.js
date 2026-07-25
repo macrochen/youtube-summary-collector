@@ -6,6 +6,13 @@ document.addEventListener('DOMContentLoaded', () => {
   const batchSummarizeBtn = document.getElementById('batch-summarize-btn');
   const intervalInput = document.getElementById('interval-input');
 
+  intervalInput.addEventListener('change', (e) => {
+    const val = parseInt(e.target.value, 10);
+    if (val && val >= 5) {
+      chrome.storage.local.set({ batchInterval: val });
+    }
+  });
+
   function renderList(queue) {
     listEl.innerHTML = '';
     countEl.innerText = queue.length;
@@ -43,8 +50,11 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function loadData() {
-    chrome.storage.local.get(['videoQueue'], (result) => {
+    chrome.storage.local.get(['videoQueue', 'batchInterval'], (result) => {
       renderList(result.videoQueue || []);
+      if (result.batchInterval) {
+        intervalInput.value = result.batchInterval;
+      }
     });
   }
 
@@ -98,6 +108,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // Handle Batch Summarize
   batchSummarizeBtn.addEventListener('click', () => {
     const interval = parseInt(intervalInput.value, 10) || 15;
+    chrome.storage.local.set({ batchInterval: interval });
     
     // Change button state
     batchSummarizeBtn.disabled = true;

@@ -15,6 +15,21 @@ body {
   margin-bottom: 10px;
 }
 
+.list-controls {
+  margin-bottom: 8px;
+  font-size: 13px;
+  color: #555;
+  display: flex;
+  align-items: center;
+}
+
+.list-controls label {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
 h3 {
   margin: 0;
   font-size: 16px;
@@ -75,20 +90,47 @@ h3 {
   text-align: center;
 }
 
-#export-btn {
-  background-color: #065fd4;
-  color: white;
-  border: none;
-  padding: 8px 16px;
-  border-radius: 4px;
-  cursor: pointer;
-  width: 100%;
-  font-size: 14px;
-  font-weight: bold;
+.selection-actions {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 10px;
 }
 
-#export-btn:hover {
+.selection-actions button {
+  flex: 1;
+  padding: 8px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: bold;
+  color: white;
+}
+
+.selection-actions button:disabled {
+  background-color: #ccc !important;
+  cursor: not-allowed;
+}
+
+#copy-selected-btn {
+  background-color: #065fd4;
+}
+
+#copy-selected-btn:hover:not(:disabled) {
   background-color: #0056b3;
+}
+
+#delete-selected-btn {
+  background-color: #dc3545;
+}
+
+#delete-selected-btn:hover:not(:disabled) {
+  background-color: #c82333;
+}
+
+.video-checkbox {
+  margin: 0;
+  cursor: pointer;
 }
 
 #summarize-current-btn {

@@ -157,18 +157,31 @@ document.addEventListener('DOMContentLoaded', () => {
   batchSummarizeBtn.addEventListener('click', () => {
     const interval = parseInt(intervalInput.value, 10) || 15;
     chrome.storage.local.set({ batchInterval: interval });
-    
-    // Change button state
-    batchSummarizeBtn.disabled = true;
-    batchSummarizeBtn.innerText = '发送中...';
 
-    // Send message to background to start batch
-    chrome.runtime.sendMessage({ action: 'startBatchProcess', interval: interval }, (response) => {
-      // The background will handle the queue, we can just close popup or wait.
-      // But let's just close popup to avoid UI state mismatch, or keep it open and let storage changes update UI.
-      if (response && response.success) {
-        window.close();
-      }
+    const selectedIndices = getSelectedIndices();
+    if (selectedIndices.length === 0) {
+      alert('请至少选择一个视频');
+      return;
+    }
+
+    chrome.storage.local.get(['videoQueue'], (result) => {
+      const queue = result.videoQueue || [];
+      const selectedVideos = selectedIndices.map(i => queue[i]);
+
+      // Change button state
+      batchSummarizeBtn.disabled = true;
+      batchSummarizeBtn.innerText = '发送中...';
+
+      // Send selected videos to background
+      chrome.runtime.sendMessage({
+        action: 'startBatchProcess',
+        interval: interval,
+        videos: selectedVideos
+      }, (response) => {
+        if (response && response.success) {
+          window.close();
+        }
+      });
     });
   });
 
